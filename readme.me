@@ -1,0 +1,138 @@
+💳 Plataforma de Pagos B2B basada en Stablecoins
+
+Autor: Álvaro Dapena Salinas
+Tipo de proyecto: Fintech / Infraestructura Blockchain
+Estado: Análisis económico + Validación técnica en testnet
+
+🚩 Problema estructural identificado
+Los pagos transfronterizos B2B entre PYMEs de la Unión Europea y Latinoamérica dependen de la infraestructura coordinada por SWIFT.
+SWIFT no liquida fondos: transmite instrucciones entre bancos corresponsales.
+Esto genera fricciones estructurales:
+    - Costes acumulativos por intermediarios
+    - Spread cambiario poco transparente
+    - Liquidación diferida (2–5 días)
+    - Exposición temporal al tipo de cambio
+    - Inmovilización de capital
+    - Coste medio por operación: 2,5% – 4%
+Este proyecto evalúa si una arquitectura basada en stablecoins puede reducir estructuralmente estas ineficiencias.
+
+🎯 Hipótesis del proyecto
+Mediante el uso de stablecoins reguladas sobre infraestructura blockchain:
+La liquidación puede producirse en segundos
+El coste de red se vuelve marginal
+Se minimiza la ventana de exposición FX
+El coste total puede reducirse por debajo del 1%
+Se trata de una hipótesis económica verificable, no de una afirmación ideológica.
+
+🏗️ Arquitectura propuesta
+No se desarrolla una nueva blockchain ni se emite un token propio.
+Se diseña una capa de orquestación sobre infraestructura existente.
+1️⃣ Capa de liquidación
+    Stablecoin (modelo USDC)
+    Red Stellar como rail tecnológico
+    XLM utilizado exclusivamente para fees
+2️⃣ Capa de emisión
+    Emisor regulado externo (modelo Circle)
+3️⃣ Capa bancaria
+    Banco local para on-ramp EUR → USDC
+    Banco local para off-ramp USDC → MXN
+La empresa actúa como coordinador operativo, no como emisor ni infraestructura base.
+
+📊 Modelo económico comparativo
+Sistema tradicional (ejemplo: 25.000 €)
+    Concepto: Coste
+    Comisión banco emisor: 0,5%
+    Spread cambiario: 1,8%
+    Banco receptor: 0,3%
+    Coste SWIFT: 30 €
+    Coste total aproximado: 680 € (~2,7%)
+Sistema basado en stablecoin
+    Concepto: Coste
+    On-ramp: 0,25%
+    Spread reducido: 0,3%
+    Off-ramp: 0,25%
+    Fee blockchain: ~0%
+    Coste total aproximado: 202 €
+Reducción estimada: ~70%
+
+📈 Sostenibilidad económica
+Margen operativo estimado: 0,25%
+Costes fijos mensuales estimados: 35.000 €
+Punto de equilibrio: 14 millones € mensuales
+Modelo:
+    Bajo margen unitario
+    Alta escalabilidad por volumen
+    Dependencia crítica de captación B2B
+
+🧪 Validación técnica (Testnet Stellar)
+Todas las pruebas se han ejecutado mediante el SDK oficial en Python sobre la testnet de Stellar.
+✔ Transferencia nativa
+    Generación de cuentas
+    Firma criptográfica
+    Envío de transacción
+    Confirmación en ~3 segundos
+    Fee real: 100 stroops (0.00001 XLM)
+✔ Simulación de activo tokenizado (USDC)
+    Creación de issuer
+    Establecimiento de trustline
+    Emisión de activo
+    Transferencia exitosa
+    Confirmación en ~3 segundos
+✔ Validación contable on-chain
+Verificación de:
+    Actualización automática de balances
+    Deducción automática de comisión
+    Registro inmutable en ledger
+✔ Simulación completa B2B
+    Empresa A → Empresa B
+    Transferencia: 1200 USDC
+    Fee: 100 stroops
+    Tiempo: 2,8 segundos
+    Actualización contable inmediata
+    La red actúa simultáneamente como:
+    Infraestructura de liquidación
+    Motor de compensación
+    Registro contable distribuido
+
+⚠️ Riesgos identificados
+    El modelo no es libre de riesgos:
+    Riesgo de depeg de la stablecoin
+    Dependencia del issuer
+    Capacidad de congelación de activos
+    Riesgo de liquidez en rampas
+    Riesgo regulatorio y bancario
+Conclusión clave:
+El riesgo dominante no es tecnológico, sino regulatorio-operativo.
+
+🔍 Insight estructural
+La ventaja económica no proviene del bajo coste de la red.
+Proviene de:
+    Eliminación de capas intermedias
+    Reducción del spread acumulativo
+    Eliminación del desfase temporal
+    Integración de liquidación y registro contable en una única operación
+La blockchain no genera el margen.
+Permite una estructura más eficiente.
+
+📌 Estado del proyecto
+✔ Modelo económico formalizado
+✔ Análisis de sensibilidad y escenarios de estrés
+✔ Validación técnica en testnet
+✔ Simulación B2B completa
+✔ Evaluación estructural de riesgos
+
+📎 Tecnologías utilizadas
+Python
+Stellar SDK
+Testnet Stellar
+Horizon API
+
+🧠 Conclusión
+El proyecto demuestra que una infraestructura B2B basada en stablecoins puede competir estructuralmente con el modelo tradicional en corredores específicos UE–LATAM.
+No sustituye al sistema bancario.
+Optimiza su fase intermedia de liquidación.
+La viabilidad depende de:
+    Acceso bancario
+    Gestión regulatoria
+    Masa crítica de volumen
+    Ejecución comercial
